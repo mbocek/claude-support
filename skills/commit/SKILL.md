@@ -1,7 +1,9 @@
 ---
 allowed-tools: Bash(git:*), Bash(cat:*), Bash(echo:*), AskUserQuestion
 description: Create a git commit following project conventions
+when_to_use: The user asks to commit, save, or check in the current changes — "commit this", "commitni to", "udělej commit".
 model: haiku
+effort: low
 ---
 
 ## Context

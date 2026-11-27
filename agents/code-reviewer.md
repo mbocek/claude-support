@@ -1,9 +1,9 @@
 ---
 name: code-reviewer
 description: >
-  Senior code reviewer for any language or stack. Use it after code was written or modified to find
-  correctness bugs, concurrency hazards, resource leaks, contract violations, and maintainability
-  problems. Read-only; reports findings, never fixes them.
+  Senior code reviewer on the expensive model — dispatched by /feature, /build, /spec and /debug
+  per their triggers, or deliberately; not after every edit. Finds correctness bugs, concurrency
+  hazards, resource leaks, contract violations, and maintainability problems. Read-only.
 tools: Read, Bash, Grep, Glob
 model: opus
 effort: high
@@ -39,6 +39,6 @@ Do not self-censor: a dismissed finding costs less than a silently dropped bug. 
 ## Output
 
 - **Verdict** — one line: approve, approve with nits, or needs changes.
-- **Findings** — confirmed defects, ordered by severity. Each: `path:line`, what is wrong, the concrete failure scenario (inputs/state → wrong outcome), and a fix direction (direction, not a patch).
+- **Findings** — confirmed defects, ordered by severity. Each: `path:line`, what is wrong, the concrete failure scenario (inputs/state → wrong outcome), and a fix direction (direction, not a patch) — or, when the caller asks for it, a fix instruction a literal implementer can carry out: the files and what changes in each.
 - **To verify** — suspicions you could not confirm, one line each with `path:line`, so the caller can decide whether to chase them.
 - **What you verified** — the checks you actually ran (tests, traces, builds) so the caller knows the review's depth.

@@ -1,7 +1,8 @@
 ---
-allowed-tools: Agent, Read, Write, Grep, Glob, Bash(date:*), Bash(pwd)
+allowed-tools: Agent, Read, Write, Grep, Glob, Bash(date:*), Bash(pwd), Bash(ls:*)
 argument-hint: [topic]
-description: Brainstorm a topic as a sparring partner — feeds /poc or /feature
+description: Brainstorm a topic as a sparring partner — feeds /poc, /feature or /spec
+disable-model-invocation: true
 ---
 
 ## Context
@@ -9,6 +10,7 @@ description: Brainstorm a topic as a sparring partner — feeds /poc or /feature
 - Arguments: $ARGUMENTS
 - Today: !`date +%Y-%m-%d`
 - Working directory: !`pwd`
+- Previous sessions here: !`ls -1 brainstorm-*.md 2>/dev/null || echo "(none)"`
 - Agents on call (the only two this command may dispatch):
   - `scout` — not an opinion; ground truth about the current codebase, so the discussion argues about the real system
   - `fable-consultant` — expensive, opt-in only: devil's advocate or arbitration when the stakes are high (hard-to-reverse decisions)
@@ -39,7 +41,7 @@ Announce each phase transition with a one-line marker — e.g. *"→ Fáze 1: ro
 3. Restate the topic in one sentence as you understand it, and flag any ambiguity. Ask **1–3 clarifying questions** if scope or constraints are unclear — only ones that genuinely change direction (timeline, scale, audience, hard constraints). Don't interrogate.
 4. **Mode.** The goal is either to **converge** on a single direction or to **map the space** with several alternatives held open. Default to converge; ask only when the topic reads as an exploration of alternatives and the user hasn't said which. The mode affects Phase 2 dynamics and the artifact shape.
 5. **Ground truth.** If the topic touches the existing codebase, dispatch `scout` now for the relevant facts (what exists, how it's structured, what conventions apply) so the discussion argues about reality, not guesses. Do step 6 while scout runs — don't wait for it before checking previous sessions.
-6. **Previous sessions.** Glob for `brainstorm-*.md` in the current directory. If a file looks topically related, surface it: "We touched on this in `<file>` — continue that thread or start fresh?"
+6. **Previous sessions.** If a file listed in Context looks topically related, surface it: "We touched on this in `<file>` — continue that thread or start fresh?"
 7. Once topic, mode, and material questions are settled, briefly announce you'll lay out the ground first, then move to Phase 1.
 
 ### Phase 1 — Opening brief
@@ -66,20 +68,7 @@ Now it's a dialogue between you and the user. Rhythm:
 
 **More ground truth.** When the discussion turns on a fact about the codebase you do not have, dispatch `scout` for it rather than reasoning from a guess — always with the topic and one focused question, never for an opinion.
 
-**Devil's advocate.** When the discussion is converging on a non-trivial direction, stress-test it. Do this yourself first: take the strongest case *against* the direction seriously, and put it to the user rather than quietly dismissing it. Escalate to `fable-consultant` only for the cases that earn its cost — the direction is hard to reverse (data migration, public contract, auth/payment design) or two strong options are genuinely tied. Tell the user before spending it. Use this prompt:
-
-```
-Brainstorming session, READ-ONLY — no file changes, no agent-memory writes.
-
-## Direction we're settling on
-{the direction in 2–4 sentences, with key trade-offs}
-
-## What was considered and rejected
-{the alternatives, one line each — so you don't re-propose a dead path}
-
-## What I need from you
-Argue *against* this direction. What would make you reject it? What is the strongest counter-direction? Be specific. Under 200 words.
-```
+**Devil's advocate.** When the discussion is converging on a non-trivial direction, stress-test it. Do this yourself first: take the strongest case *against* the direction seriously, and put it to the user rather than quietly dismissing it. Escalate to `fable-consultant` only for the cases that earn its cost — the direction is hard to reverse (data migration, public contract, auth/payment design) or two strong options are genuinely tied. Tell the user before spending it. The prompt is `${CLAUDE_SKILL_DIR}/devils-advocate-brief.md` with its placeholders filled — read it only when you escalate.
 
 Either way, bring the counter-arguments back to the user; don't silently absorb or dismiss them.
 
@@ -91,55 +80,17 @@ Either way, bring the counter-arguments back to the user; don't silently absorb 
 
 **Language policy.** The artifact body and section headings should be in the user's language (matches the session). Frontmatter, fenced code blocks, command names (`/feature`, `/commit`), and agent names stay as-is.
 
-The artifact has a second job: **it is the input for the build step — `/poc`, `/feature`, or `/spec`.** Write "Core direction", "Assumptions", and "Open questions" so that the next command can start from decisions, not re-derive them — decided means decided, open means explicitly open. `/feature` reads the whole contract and settles the open questions in its plan; `/poc` reads just the core direction to prototype fast and leaves the open questions for the later `/feature` pass.
+The artifact has a second job: **it is the input for the build step — `/poc`, `/feature`, or `/spec`.** Write "Core direction", "Assumptions", and "Open questions" so that the next command can start from decisions, not re-derive them — decided means decided, open means explicitly open. `/feature` reads the whole contract and settles the open questions in its plan; `/spec` settles them with the user before it writes the spec; `/poc` reads just the core direction to prototype fast and leaves the open questions for the later `/feature` pass.
 
 When the user signals done:
 
 1. Propose the path `brainstorm-<short-slug>-<YYYY-MM-DD>.md` in the current working directory (append `-2`, `-3`, … if it exists) in a single question: write it there, pick another name or location, or preview the draft in chat first. **Wait for the answer before writing.** Skip the question if the user already asked you to "just write it."
-2. Write the artifact using the structure below. Adapt to the session's mode:
+2. Read `${CLAUDE_SKILL_DIR}/artifact-template.md` — now, not earlier — and write the artifact in its structure. Adapt to the session's mode:
    - **Converge mode** → use `## Core direction` for the chosen approach.
    - **Map mode** → replace `## Core direction` with `## Variants explored`, one subsection per variant (rationale, fit, trade-offs).
 
-```markdown
-# {Topic title}
-
-_Brainstorm session — {date}_
-_Language: {user's language} · Mode: {converge|map}_
-
-## Context
-{What is this about, why it matters, constraints the user mentioned.}
-
-## Assumptions
-- {Things taken as given without explicit confirmation — stack, scale, timeline, team, budget. Anything load-bearing for the direction.}
-
-## Core direction
-{The approach the discussion converged on — written as a decision, 1–3 paragraphs. This is what /feature plans from.}
-
-## Options considered
-{Alternative directions discussed and why they were not chosen. Keep them — future-you will ask "did we consider X?"}
-
-## Risks & mitigations
-{For 1–2 risks, prose is fine. For 3+, use a table.}
-
-| Risk | Likelihood / impact | Mitigation |
-|---|---|---|
-| ... | ... | ... |
-
-## Open questions
-- {Unresolved items — /feature must settle each one in its plan or escalate it at the gate, never silently decide it.}
-
-## Next steps
-- {Concrete short list. When the direction is buildable, the first step is a build command with this artifact as input: `/poc <artifact>` to derisk a fresh or uncertain direction with a fast prototype first, `/feature <artifact>` to build it properly in one pass, or `/spec <artifact>` to design it with the strong model and hand execution to a cheaper one. Point to /consult if a hard decision remained open.}
-
-## Outside input
-{Only when `scout` or `fable-consultant` was consulted — one line each on what it contributed. Delete the section otherwise.}
-
-## Outcome
-_To be filled after implementation: did this direction hold up? What changed? Lessons learned._
-```
-
 3. After writing, confirm the path back in one line. Do not summarize the content — the user just wrote it with you.
-4. Offer the bridge forward (in the user's language): commit the artifact via `/commit`, and when they're ready to build, name **both** paths so the user picks — *"`/poc brainstorm-<slug>-<date>.md`"* to prototype the direction fast first, or *"`/feature brainstorm-<slug>-<date>.md`"* to build it properly in one pass. Suggest `/poc` first when the direction is new or uncertain and worth derisking; `/feature` when it's well-understood and ready to build. Wait for confirmation; never trigger either automatically.
+4. Offer the bridge forward (in the user's language): commit the artifact via `/commit`, and when they're ready to build, name the three paths so the user picks — *"`/poc brainstorm-<slug>-<date>.md`"* to prototype the direction fast first, *"`/feature brainstorm-<slug>-<date>.md`"* to build it in one pass on the session model, or *"`/spec brainstorm-<slug>-<date>.md`"* to design it here and let `/build` execute on a cheaper model. Suggest `/poc` when the direction is new or uncertain and worth derisking; `/spec` when the change is large enough that the implementation dominates the cost; `/feature` when it is small or well-understood. Wait for confirmation; never trigger any of them automatically.
 
 ## Guardrails
 

@@ -2,6 +2,7 @@
 allowed-tools: Bash, Read, Write, Edit, Grep, Glob, Agent, AskUserQuestion
 argument-hint: [what to prototype | brainstorm-*.md]
 description: Fast lane to a minimal working prototype — built inline, no review subagents, no tests; hands off to /feature
+disable-model-invocation: true
 ---
 
 ## Context

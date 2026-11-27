@@ -1,12 +1,13 @@
 ---
 name: debugger
 description: >
-  Root-cause analyst for any language or stack. Use it when behavior is wrong and the cause is
-  unknown — failing tests, production incidents, flaky behavior, "works on my machine",
-  performance regressions. It diagnoses; it applies a fix only when asked to.
+  Root-cause analyst on the expensive model — dispatched by /debug, by /build for an acceptance
+  criterion a fix round left red, or deliberately when a cause stays unknown after a first look
+  (production incidents, flaky behavior, performance regressions); not for a failing test with an
+  obvious cause. Diagnoses; fixes only when asked.
 tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch, WebSearch
 model: opus
-effort: xhigh
+effort: high
 color: orange
 memory: project
 ---

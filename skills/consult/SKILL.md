@@ -1,6 +1,7 @@
 ---
 allowed-tools: Bash(git:*), Bash(echo:*), Read, Grep, Glob, Agent, AskUserQuestion
 description: Escalate a hard problem to the fable-consultant with a properly packaged briefing
+disable-model-invocation: true
 ---
 
 ## Context

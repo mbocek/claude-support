@@ -1,6 +1,7 @@
 ---
 allowed-tools: Bash(git:*), Bash(echo:*), Read, Grep, Glob, Agent, SendMessage, AskUserQuestion
 description: Structured debugging — reproduce → hypothesize → bisect → root cause → optional fix
+disable-model-invocation: true
 ---
 
 ## Context
@@ -34,7 +35,7 @@ Relay to the user: root cause, evidence chain, reproduction, and what was ruled 
 
 ### Step 4 — Fix (on approval)
 
-When the user wants the fix, continue the **same debugger** instance (SendMessage to its ID or name) — a fresh dispatch starts with an empty context and would re-derive the whole diagnosis. If the tool cannot resume a subagent, dispatch a new one with the full diagnosis in the prompt. Ask it to apply the minimal change that removes the cause plus the regression test that would have caught the bug, and to clean up all temporary instrumentation. Then dispatch **code-reviewer** on the fix — bug fixes written under pressure are prime regression material.
+When the user wants the fix, continue the **same debugger** instance (SendMessage to its ID or name) — a fresh dispatch starts with an empty context and would re-derive the whole diagnosis. If the tool cannot resume a subagent, dispatch a new one with the full diagnosis in the prompt. Ask it to apply the minimal change that removes the cause plus the regression test that would have caught the bug, and to clean up all temporary instrumentation. Then review the fix: dispatch **code-reviewer** when it spans several modules, changes a public contract or schema, or involves concurrency, migrations, or caching — bug fixes written under pressure are prime regression material. Otherwise read the fix diff yourself against the diagnosis, hunting for what it breaks rather than confirming it looks fine.
 
 ### Escalation
 

@@ -2,6 +2,7 @@
 allowed-tools: Bash, Read, Write, Edit, Grep, Glob, Agent, AskUserQuestion
 argument-hint: [feature request | brainstorm-*.md | (after /poc)]
 description: End-to-end feature work done inline — plan → implement → tests and e2e → review subagents only where they earn it → fix loop
+disable-model-invocation: true
 ---
 
 ## Context
@@ -62,7 +63,7 @@ This is what separates `/feature` from `/poc`, so none of it is optional:
 
 ### 5. Review
 
-Dispatch **`security-reviewer`** — a hard rule, not a judgment call — whenever the change touches authentication or authorization, secrets or credentials, payments, parsing of user-controlled input, file or path handling, deserialization, or outbound calls to external systems. Self-reviewing your own code for security is the weakest check there is.
+Dispatch **`security-reviewer`** — a hard rule, not a judgment call — whenever the change adds or alters a trust boundary: a new entry point for external input (endpoint, consumer, parser, upload); changed authentication, authorization, or validation; secrets or credentials; payment logic; a query, command, path, or outbound request built from external input; deserialization of external data. Code that only passes data through a boundary it leaves unchanged does not trigger it. Self-reviewing your own code for security is the weakest check there is.
 
 Dispatch **`code-reviewer`** when the diff is large, spans several modules, changes a public contract or a schema, or involves concurrency, migrations, or caching.
 

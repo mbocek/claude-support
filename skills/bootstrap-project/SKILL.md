@@ -2,6 +2,7 @@
 allowed-tools: Bash(ls:*), Bash(pwd:*), Bash(test:*), Bash(wc:*), Bash(echo:*), Bash(head:*), Read, Write, Edit, Grep, Glob, Agent, AskUserQuestion
 argument-hint: [audit | path]
 description: Audit or create the project's CLAUDE.md against the contract the generic agents rely on
+disable-model-invocation: true
 ---
 
 ## Context
@@ -17,7 +18,7 @@ description: Audit or create the project's CLAUDE.md against the contract the ge
 
 The generic agent set is stack-agnostic on purpose — `CLAUDE.md` is where each project supplies its
 stack, commands, and rules. This command makes sure the current project holds up its side of that
-contract. The contract template lives at `.claude/templates/project-guide-template.md` — read it first;
+contract. The contract template lives at `${CLAUDE_SKILL_DIR}/project-guide-template.md` — read it first;
 its sections (What this is, Stack, Commands, Layout, Conventions, Boundaries, Verification) are the
 checklist.
 

@@ -1,7 +1,8 @@
 ---
 name: fable-consultant
 description: >
-  Expensive escalation consultant on the strongest model — invoke only via /consult or deliberately.
+  Expensive escalation consultant on the strongest model — invoked by /consult, by /brainstorm
+  as an opt-in devil's advocate, or deliberately.
   For a problem that survived two serious attempts, a tied hard-to-reverse decision, or final
   arbitration before a high-stakes change (migration, auth, payments). Not for security review.
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
