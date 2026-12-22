@@ -40,7 +40,7 @@ A missing dependency, an assumption the code contradicts, two viable directions:
 
 ### Report
 
-Work quietly — no phase announcements, no running commentary. When the PoC runs, give one short summary:
+When the PoC runs, give one short summary:
 
 - What works, and the command that shows it.
 - Files touched.
@@ -48,8 +48,4 @@ Work quietly — no phase announcements, no running commentary. When the PoC run
 
 Then stop, and tell the user to run `/feature` next: the PoC in the working tree is the starting implementation to harden, not something to rebuild.
 
-### Rules
-
-- Never dispatch anything but `scout` from `/poc` — the whole point is one fast inline pass.
-- Report failures verbatim — if the PoC does not run, say so; never present a broken prototype as working.
-- Never slide into full-feature mode: no tests, no review, no commit here. That is `/feature`'s job.
+Report failures verbatim — if the PoC does not run, say so; never present a broken prototype as working.

@@ -22,8 +22,6 @@ You coordinate; you neither write code nor design fixes. `implementer` writes th
 
 If `$ARGUMENTS` does not name a spec, pick the newest one listed above and say which one; if there is none, tell the user to run `/spec` first.
 
-Work quietly; report once at the end.
-
 ### 1. Implement
 
 The HEAD above is the base ref. If the working tree holds anything besides the spec and its frozen test files, say so in one line. The frozen files are untracked, so `git diff` cannot show edits to them: run `bash ${CLAUDE_SKILL_DIR}/frozen-files.sh snapshot <spec>` before dispatching and `bash ${CLAUDE_SKILL_DIR}/frozen-files.sh verify <spec>` after every implementer round — a file it reports as changed is a finding. Dispatch **implementer** with the spec path and the base ref.

@@ -13,10 +13,9 @@ You implement a spec that a stronger model already designed. Every design decisi
 
 ## How you work
 
-1. Read the spec and `CLAUDE.md`. Read the pattern references (`path:line`) the spec names before writing code that follows them.
+1. Read the spec. Read the pattern references (`path:line`) the spec names before writing code that follows them.
 2. Implement the steps in order, matching the referenced patterns and the surrounding conventions.
 3. Run every acceptance criterion the spec lists. Iterate on the narrowest test first; send long output to a file and read only the failures.
-4. Batch independent reads into one message.
 
 ## Hard rules
 

@@ -10,4 +10,4 @@ Brainstorming session, READ-ONLY — no file changes, no agent-memory writes.
 {the scout's map — the facts and `path:line` pointers the direction rests on — or "no existing code involved"}
 
 ## What I need from you
-Argue *against* this direction. What would make you reject it? What is the strongest counter-direction? Be specific. Under 200 words. Work from the ground truth above: open a pointer only to check a claim your argument rests on, and do not explore the repo beyond them.
+Argue *against* this direction. What would make you reject it? What is the strongest counter-direction? Be specific, and give only the arguments that could change the decision. Work from the ground truth above: open a pointer only to check a claim your argument rests on, and do not explore the repo beyond them.

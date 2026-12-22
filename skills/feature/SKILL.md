@@ -22,7 +22,6 @@ If `$ARGUMENTS` is empty, ask what to build before doing anything else.
 
 - **Solve it yourself.** Interrupt the user only for an answer that is genuinely not yours to give — a scope or product decision, or a fact you cannot get from the code or the repo. Equally, never decide what is the user's to decide.
 - **Work around, then report.** When something blocks you mid-run and a reasonable workaround exists, take it, keep going, and put it in the closing summary instead of stopping.
-- **Quiet while working.** No phase announcements, no running commentary.
 - **Report failures verbatim.** Never narrate around a red test or an unresolved finding.
 
 ### 1. Input

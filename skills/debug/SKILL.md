@@ -19,15 +19,11 @@ If `$ARGUMENTS` is empty, ask the user for: the observed behavior, the expected 
 
 ### Step 1 — Collect the evidence
 
-Gather what exists before dispatching: error output, failing test names, logs, the suspected timeframe ("started after Friday's deploy" → candidate commit range from `git log`). Collect independent sources in one batch of calls. Ask the user for artifacts they mentioned but didn't paste. Evidence collected here saves the expensive agent's tokens.
+Gather what exists before dispatching: error output, failing test names, logs, the suspected timeframe ("started after Friday's deploy" → candidate commit range from `git log`). Ask the user for artifacts they mentioned but didn't paste. Evidence collected here saves the expensive agent's tokens.
 
 ### Step 2 — Dispatch the debugger (diagnosis only)
 
-Dispatch **debugger** with the symptom, evidence, and repo pointers. The contract:
-
-- **Reproduce first** — a minimal reliable reproduction, ideally a failing test. If reproduction fails, return with what additional evidence is needed rather than theorizing.
-- **Hypotheses → experiments → bisection** until the root cause is confirmed (full causal chain + reproduction disappears when the cause is removed).
-- **No fix yet** — the deliverable of this step is the diagnosis and the ruled-out list.
+Dispatch **debugger** with the symptom, evidence, and repo pointers; it brings its own method. Ask for the diagnosis and the ruled-out list only, no fix yet. If it cannot reproduce the bug, it should return with the evidence it still needs rather than a theory.
 
 ### Step 3 — Present the diagnosis
 
