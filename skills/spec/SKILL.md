@@ -9,9 +9,9 @@ disable-model-invocation: true
 
 - Arguments: $ARGUMENTS
 - Today: !`date +%Y-%m-%d`
-- Current branch: !`git branch --show-current 2>/dev/null || echo "(not a git repo)"`
-- Git status: !`git status --short 2>/dev/null || echo "(not a git repo)"`
 - Session effort: ${CLAUDE_EFFORT}
+
+!`bash ${CLAUDE_SKILL_DIR}/../../scripts/git-context.sh`
 
 ## Your task
 
@@ -33,7 +33,9 @@ Where the project has a test framework, write the tests that define "done" yours
 
 ### 3. Write the spec
 
-Path: `spec-<short-slug>-<YYYY-MM-DD>.md` in the working directory, in the structure of `${CLAUDE_SKILL_DIR}/spec-template.md` — read it when you start writing. `/build` finds the frozen files by the `## Frozen files` heading and the backticked path on each line, so keep both verbatim. Every step must be executable without judgment: name exact files and signatures, point at a pattern to copy (`path:line`), and say what "done" means as a runnable command. If a step cannot be specified that tightly, the design is not finished — go back to step 1.
+Path: `spec-<short-slug>-<YYYY-MM-DD>.md` in the design-artifact directory `CLAUDE.md` names, following the folder layout it describes, or in the working directory when it names none. Keep the `spec-` prefix: `/build` finds the file by it. Write it in the structure of `${CLAUDE_SKILL_DIR}/spec-template.md` — read it when you start writing. `/build` finds the frozen files by the `## Frozen files` heading and the backticked path on each line, so keep both verbatim. Every step must be executable without judgment: name exact files and signatures, point at a pattern to copy (`path:line`), and say what "done" means as a runnable command. If a step cannot be specified that tightly, the design is not finished — go back to step 1.
+
+Paths are relative to the directory `/build` will run from, which is this one. In a multi-repo workspace every path therefore starts with its repository, every command says where it runs (`cd <repo> && …`), and the steps follow the dependencies: shared library or schema, then services, then clients. Where a consumer can pick up a change only after its dependency is released, `/build` cannot get past that point: write one spec up to the release and a second one for the rest.
 
 A step that changes what a user sees specifies the layout, not just the contents: which controls share a row, how wide each is, how sections are spaced, and an existing screen it must look like (route or `path:line`). "Add a field for X" leaves the placement to wherever the markup happens to fall, and type checks, tests and a code review all pass on a screen nobody would ship. Give each such screen a visual acceptance criterion the build checks on a screenshot.
 

@@ -35,7 +35,7 @@ Write in the user's language. The session is **read-only until the final artifac
 3. Restate the topic in one sentence. Ask 1–3 clarifying questions only where the answer changes the direction (timeline, scale, audience, hard constraints).
 4. **Mode.** Either **converge** on one direction (default) or **map** the space with several variants held open. Ask only when the topic reads as an exploration and the user hasn't said which.
 5. **Ground truth.** If the topic touches the existing codebase, dispatch `scout` for what exists, how it is structured and which conventions apply.
-6. **Previous sessions.** If a file listed in Context looks related, ask whether to continue that thread or start fresh.
+6. **Previous sessions.** If a file listed in Context, or a `brainstorm-*.md` under the design-artifact directory `CLAUDE.md` names, looks related, ask whether to continue that thread or start fresh.
 
 ### Phase 1 — Opening brief
 
@@ -64,7 +64,7 @@ Move on when the user signals they want to wrap up, in whatever words. If you se
 
 The artifact is **the input for the build step**, so the next command must be able to start from decisions: decided means decided, open means explicitly open. `/feature` settles the open questions in its plan, `/spec` settles them with the user, `/poc` prototypes the core direction and leaves them open.
 
-1. Propose the path `brainstorm-<short-slug>-<YYYY-MM-DD>.md` in the working directory (append `-2`, `-3`, … if it exists) in a single question: write it there, pick another name or location, or preview the draft first. **Wait for the answer before writing**, unless the user already told you to just write it.
+1. Propose the path `brainstorm-<short-slug>-<YYYY-MM-DD>.md` in the design-artifact directory `CLAUDE.md` names, following the folder layout it describes, or in the working directory when it names none (append `-2`, `-3`, … if it exists) in a single question: write it there, pick another name or location, or preview the draft first. **Wait for the answer before writing**, unless the user already told you to just write it.
 2. Read `${CLAUDE_SKILL_DIR}/artifact-template.md` — now, not earlier — and write the artifact in its structure, with body and headings in the user's language; code blocks, command names and agent names stay as they are. In map mode, replace `## Core direction` with `## Variants explored`, one subsection per variant (rationale, fit, trade-offs).
 3. Confirm the path in one line; do not summarize the content.
 4. Offer the way forward and let the user pick — never start any of these yourself: `/commit` for the artifact, then with the artifact as the argument `/poc` when the direction is new or uncertain and worth derisking, `/feature` when it is small or well understood, `/spec` when it is large enough that implementation dominates the cost.

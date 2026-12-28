@@ -1,5 +1,5 @@
 ---
-allowed-tools: Bash(git:*), Bash(echo:*), Read, Grep, Glob, Agent, SendMessage, AskUserQuestion
+allowed-tools: Bash(git:*), Bash(bash *scripts/git-context.sh), Bash(echo:*), Read, Grep, Glob, Agent, SendMessage, AskUserQuestion
 description: Structured debugging — reproduce → hypothesize → bisect → root cause → optional fix
 disable-model-invocation: true
 ---
@@ -7,9 +7,8 @@ disable-model-invocation: true
 ## Context
 
 - Arguments (bug description / symptom): $ARGUMENTS
-- Current branch: !`git branch --show-current 2>/dev/null || echo "(not a git repo)"`
-- Git status: !`git status --short 2>/dev/null || echo "(not a git repo)"`
-- Recent commits: !`git log --oneline -10 2>/dev/null || echo "(not a git repo)"`
+
+!`bash ${CLAUDE_SKILL_DIR}/../../scripts/git-context.sh`
 
 ## Your task
 
@@ -23,7 +22,7 @@ Gather what exists before dispatching: error output, failing test names, logs, t
 
 ### Step 2 — Dispatch the debugger (diagnosis only)
 
-Dispatch **debugger** with the symptom, evidence, and repo pointers; it brings its own method. Ask for the diagnosis and the ruled-out list only, no fix yet. If it cannot reproduce the bug, it should return with the evidence it still needs rather than a theory.
+Dispatch **debugger** with the symptom, evidence, and repo pointers; it brings its own method. In a multi-repo workspace name every repository on the failing path, not just the one that shows the symptom, and tell it to read each `<repo>/CLAUDE.md`, which its context does not hold. Ask for the diagnosis and the ruled-out list only, no fix yet. If it cannot reproduce the bug, it should return with the evidence it still needs rather than a theory.
 
 ### Step 3 — Present the diagnosis
 

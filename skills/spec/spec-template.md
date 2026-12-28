@@ -3,6 +3,9 @@
 ## Goal
 {1–3 sentences: what changes for whom.}
 
+## Repositories
+- {Multi-repo workspace only, in the order the steps touch them: `{repo}` — what changes there. Delete the section otherwise.}
+
 ## Decisions
 - {Each design decision made with the user, one line each — the implementer must not revisit these.}
 

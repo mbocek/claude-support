@@ -11,6 +11,8 @@ disable-model-invocation: true
 - Working directory: !`pwd`
 - Existing CLAUDE.md: !`test -f CLAUDE.md && echo "exists ($(wc -l < CLAUDE.md) lines)" || echo "missing"`
 - Repo root files: !`ls -1 | head -30`
+- Repositories directly below: !`ls -1d */.git 2>/dev/null || echo "(none)"`
+- `CLAUDE.md` files directly below: !`ls -1d */CLAUDE.md 2>/dev/null || echo "(none)"`
 
 **Arguments** (optional): `audit` forces report-only mode — produce the gap report but make no edits even if the user would approve them; a path scopes the run to that subdirectory's `CLAUDE.md` instead of the repo root (useful in monorepos). Empty arguments mean: full run against the repo root.
 
@@ -21,6 +23,13 @@ stack, commands, and rules. This command makes sure the current project holds up
 contract. The contract template lives at `${CLAUDE_SKILL_DIR}/project-guide-template.md` — read it first;
 its sections (What this is, Stack, Commands, Layout, Conventions, Boundaries, Verification) are the
 checklist.
+
+**Multi-repo workspace** — repositories are listed above and the working directory is not one itself.
+The root `CLAUDE.md` then carries only what holds across repositories: the template's Workspace
+section, shared conventions and boundaries. Stack, commands and layout stay in each `<repo>/CLAUDE.md`,
+which loads only once a file in that repository is opened. Scout the repositories for how they depend
+on each other and which commands verify them, not for their internals. Report the repositories that
+have no `CLAUDE.md`, and offer to draft them one at a time, those with the most recent commits first.
 
 ### Step 1 — Discover the project
 
@@ -44,6 +53,16 @@ Produce a gap report: missing sections, stale or wrong claims, content that belo
 full list to confirm each is still defined in the repo's build config — a single batched run, not
 one dispatch per command; do not attempt to execute project build/test commands yourself; existence
 in the config is the verification bar here. Propose concrete edits.
+
+Have the same scout check what silently rots:
+
+- **Dead references** — every file or directory path the file names exists.
+- **Contradictions** — the same rule stated differently in the root `CLAUDE.md`, a `<repo>/CLAUDE.md`,
+  `.claude/rules/`, or notes kept elsewhere under `.claude/`. Agents pick one arbitrarily; name both places.
+- **Settings that never load** — Claude Code reads `.claude/settings.json` only from the directory the
+  session starts in, so hooks and permissions in `<repo>/.claude/settings.json` do nothing in a session
+  started in the workspace root. List them; the fix is to register the hook in the root settings too,
+  with a script that finds its repository from its own path instead of `CLAUDE_PROJECT_DIR`.
 
 **If it is missing:** draft it from the template, filled with the discovered facts. Where discovery
 could not answer something an agent will need — conventions that aren't visible in code,

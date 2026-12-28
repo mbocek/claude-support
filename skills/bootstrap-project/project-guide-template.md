@@ -18,6 +18,15 @@ than leaving placeholder prose.
 <!-- 2-4 sentences: what the software does, who uses it, and the shape of the system
      (monolith / microservices / CLI / library; monorepo or not). -->
 
+## Workspace
+
+<!-- Only for a directory that holds several repositories and is not one itself; this file then
+     replaces Stack, Commands and Layout, which belong in each <repo>/CLAUDE.md. State:
+     - that the root is not a git repository: `git -C <repo> …`, and read <repo>/CLAUDE.md first
+     - one line per repository: what it is, stack, port
+     - the checks to run per repository or group of repositories before a change is done
+     - the order for a change that spans repositories, and how a shared library is released -->
+
 ## Stack
 
 <!-- Languages with versions, key frameworks and libraries, database(s), infrastructure.
@@ -40,6 +49,7 @@ than leaving placeholder prose.
 
 <!-- Only the non-obvious parts: where domains/services/entry points live, what is generated
      (and must not be hand-edited), where tests live relative to code. -->
+- Design artifacts (`spec-*.md`, `brainstorm-*.md`): `<directory>` <!-- /spec, /brainstorm and /build use it; delete the line to keep them in the working directory -->
 
 ## Conventions
 

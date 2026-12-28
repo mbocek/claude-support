@@ -1,5 +1,5 @@
 ---
-allowed-tools: Bash(git:*), Bash(cat:*), Bash(echo:*), AskUserQuestion
+allowed-tools: Bash(git:*), Bash(bash *scripts/git-context.sh), Bash(cat:*), Bash(echo:*), Read, AskUserQuestion
 description: Create a git commit following project conventions
 when_to_use: The user asks to commit, save, or check in the current changes — "commit this", "commitni to", "udělej commit".
 model: haiku
@@ -8,13 +8,11 @@ effort: low
 
 ## Context
 
-- Current git status: !`git status`
-- Staged changes: !`git diff --cached --stat`
-- Unstaged changes: !`git diff --stat`
-- Current branch: !`git branch --show-current`
-- Recent commits: !`git log --oneline -10 2>/dev/null || echo "(no commits yet)"`
+!`bash ${CLAUDE_SKILL_DIR}/../../scripts/git-context.sh`
 
 ## Commit conventions
+
+The project's `CLAUDE.md` wins wherever it says something else about commits: message format, markers, a changelog entry. These are the defaults:
 
 - **Format**: commitizen — `<type>(<scope>): <description>`
 - **Types**: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `ci`, `perf`, `style`
@@ -26,12 +24,14 @@ effort: low
 
 ## Your task
 
-Based on the above changes, create a single git commit.
+Commit the changes above. If there are none, or this is not a git repository, say so and stop.
 
-1. Read the diff of the files that matter (`git diff [--cached] -- <path>`) to determine the correct type and scope — the stats above are only the index
-2. Write a concise commit message (1-2 lines) that focuses on the "why" not the "what"
-3. **Show the proposed commit message to the user** and ask with AskUserQuestion whether to proceed, edit it, or cancel — a typed reply would end this turn and drop the Haiku pin
-4. Wait for user confirmation — only then stage the relevant files and create the commit
+1. In a multi-repo workspace, take the repositories the user named or the ones this session changed; if neither settles it, ask. Read `<repo>/CLAUDE.md` of each for its commit rules.
+2. Read the diff of the files that matter (`git diff [--cached] -- <path>`) to determine the correct type and scope — the status above is only the index
+3. Decide the commits: one by default, one per repository in a workspace, and more only when the changes are clearly unrelated. If something is already staged, that is the user's choice of what to commit: leave the rest alone
+4. Write a concise message for each (1-2 lines) that focuses on the "why" not the "what"
+5. **Show the user every proposed commit** — repository, files, message — and ask once with AskUserQuestion whether to proceed, edit, or cancel — a typed reply would end this turn and drop the Haiku pin
+6. Wait for user confirmation — only then stage the relevant files by path and create the commits. If a hook rejects one, follow what it asks when that needs no change to the approved commit beyond a marker in the message; otherwise report it and stop. Never bypass a hook
 
 Use a HEREDOC for the commit message to preserve formatting:
 ```
@@ -43,4 +43,4 @@ EOF
 )"
 ```
 
-Do not use any other tools besides git commands and AskUserQuestion.
+Do not push. Do not use any other tools besides git commands, Read for `CLAUDE.md`, and AskUserQuestion.

@@ -1,5 +1,5 @@
 ---
-allowed-tools: Bash(git:*), Bash(echo:*), Read, Grep, Glob, Agent, AskUserQuestion
+allowed-tools: Bash(git:*), Bash(bash *scripts/git-context.sh), Bash(echo:*), Read, Grep, Glob, Agent, AskUserQuestion
 description: Escalate a hard problem to the fable-consultant with a properly packaged briefing
 disable-model-invocation: true
 ---
@@ -7,8 +7,8 @@ disable-model-invocation: true
 ## Context
 
 - Arguments (the problem, optional): $ARGUMENTS
-- Current branch: !`git branch --show-current 2>/dev/null || echo "(not a git repo)"`
-- Git status: !`git status --short 2>/dev/null || echo "(not a git repo)"`
+
+!`bash ${CLAUDE_SKILL_DIR}/../../scripts/git-context.sh`
 
 ## Your task
 
@@ -35,7 +35,7 @@ Assemble from the session (and by reading the repo where needed) a briefing with
 3. **Constraints** — what a valid answer must respect: compatibility, deadlines, technology givens, things the user has already decided.
 4. **Established facts worth re-checking** — the load-bearing assumptions the analysis rests on, listed explicitly so the consultant can attack them.
 5. **The question** — one precise question. "What is the root cause of X?" or "Which of A/B do we execute, and why?" — never "any thoughts?".
-6. **Pointers** — the specific files (`path:line`), logs, or documents the consultant should read first.
+6. **Pointers** — the specific files (`path:line`), logs, or documents the consultant should read first. In a multi-repo workspace, include the `<repo>/CLAUDE.md` of each repository involved.
 
 ### Step 3 — Dispatch and relay
 

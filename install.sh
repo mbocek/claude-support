@@ -73,6 +73,12 @@ replace_shipped_skills() {
   done
 }
 
+# Copied by name: .claude/scripts/ may also hold the project's own.
+replace_shipped_scripts() {
+  mkdir -p "$TARGET_DIR/scripts"
+  cp "$SRC_ROOT/scripts"/*.sh "$TARGET_DIR/scripts/"
+}
+
 remove_legacy_install() {
   local legacy_file legacy_dir
   for legacy_file in "${LEGACY_FILES[@]}"; do
@@ -91,6 +97,7 @@ SRC_ROOT="$(locate_local_checkout)"
 
 replace_agents
 replace_shipped_skills
+replace_shipped_scripts
 remove_legacy_install
 
 echo "Installed into $(pwd)/$TARGET_DIR"

@@ -8,9 +8,9 @@ disable-model-invocation: true
 ## Context
 
 - Arguments (PoC request): $ARGUMENTS
-- Current branch: !`git branch --show-current 2>/dev/null || echo "(not a git repo)"`
-- Git status: !`git status --short 2>/dev/null || echo "(not a git repo)"`
 - Working directory: !`pwd`
+
+!`bash ${CLAUDE_SKILL_DIR}/../../scripts/git-context.sh`
 
 ## Your task
 
@@ -20,7 +20,7 @@ If `$ARGUMENTS` is empty, ask what to prototype before doing anything else.
 
 ### Input
 
-If `$ARGUMENTS` names a `brainstorm-*.md` file (or one in the working directory clearly matches the request), read it first — it is the decision record from `/brainstorm`. Take its **Core direction** as the thing to prototype; that is all `/poc` needs. Leave its **Open questions** and **Risks** deliberately unresolved — hardening them is the later `/feature` pass's job. If the artifact is map-mode (`## Variants explored` instead of `## Core direction`), the "what" is not decided yet: have the user pick one variant before you write code.
+If `$ARGUMENTS` names a `brainstorm-*.md` file (or one in the working directory or the design-artifact directory `CLAUDE.md` names clearly matches the request), read it first — it is the decision record from `/brainstorm`. Take its **Core direction** as the thing to prototype; that is all `/poc` needs. Leave its **Open questions** and **Risks** deliberately unresolved — hardening them is the later `/feature` pass's job. If the artifact is map-mode (`## Variants explored` instead of `## Core direction`), the "what" is not decided yet: have the user pick one variant before you write code.
 
 ### Build
 
