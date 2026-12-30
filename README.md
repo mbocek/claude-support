@@ -61,7 +61,7 @@ Each is run by typing its name.
 | `/debug` | Structured debugging: reproduce → hypothesize → bisect → root cause; fix only on approval, `code-reviewer` only on large or contract-changing fixes |
 | `/consult` | Escalation to `fable-consultant` with an enforced briefing protocol |
 | `/bootstrap-project` | Audits or creates the project's `CLAUDE.md` from the contract template; also reports dead paths, contradicting rules, and in a workspace the repositories without a `CLAUDE.md` and the settings that never load |
-| `/commit` | Git commit following [commitizen](https://commitizen-tools.github.io/commitizen/) conventions, with no AI attribution, unless `CLAUDE.md` says otherwise; one commit per repository in a workspace, approved together; runs on Haiku at `low` effort |
+| `/commit` | Git commit following [commitizen](https://commitizen-tools.github.io/commitizen/) conventions, unless `CLAUDE.md` says otherwise; one commit per repository in a workspace, approved together; runs on Haiku at `low` effort |
 
 ## Layout
 

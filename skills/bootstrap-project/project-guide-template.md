@@ -57,7 +57,7 @@ than leaving placeholder prose.
      - Errors: wrap with eris, never fmt.Errorf; sentinel errors in <pkg>/errors.go
      - Tests: testcontainers over mocks for repositories; table-driven tests
      - API: breaking changes to public endpoints require a version bump
-     - Commits: commitizen format, no AI attribution -->
+     - Commits: commitizen format -->
 
 ## Boundaries
 

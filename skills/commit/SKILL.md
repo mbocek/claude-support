@@ -18,7 +18,6 @@ The project's `CLAUDE.md` wins wherever it says something else about commits: me
 - **Types**: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `ci`, `perf`, `style`
 - **Scope**: the module or bounded context affected — reuse the scopes this repo's recent commits already use
 - **Description**: lowercase, imperative mood, no period at end
-- **No AI attribution**: never add Co-Authored-By or any AI/Claude mentions
 - **Atomic**: each commit should represent one complete, working change
 - **Do NOT commit**: `.env`, credentials, secrets, large binaries, or `node_modules`
 
